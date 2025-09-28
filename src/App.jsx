@@ -23,11 +23,18 @@ function App() {
     
   },[])
 
+  useEffect(() => {
+    console.log(news)
+  })
+
   return (
     <>
       {
         news?.map((el) => (
-          <h1>{el.title}</h1>
+          <div>
+            <h1>{el.title}</h1>
+            <p>{el.description}</p>
+          </div>
         ))
       }
     </>
