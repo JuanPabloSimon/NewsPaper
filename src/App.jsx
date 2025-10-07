@@ -42,20 +42,21 @@ function App() {
               </div>
           </div>
         </nav>
-        <hr></hr>
         {
           cargando ? 
           <div className="spinner-grow" role="status">
           </div>
           :  
           <div className="row gx-4 gx-lg-5 align-items-center my-5">
-          <div className="col-lg-7"><img className="img-fluid rounded mb-4 mb-lg-0" src={noticias[0].image_url} alt="imageNoticia" /></div>
+          <div className="col-lg-7"><img className="img-fluid rounded mb-4 mb-lg-0" style={{'max-width': '500px'}} src={noticias[0].image_url} alt="imageNoticia" /></div>
           <div className="col-lg-5">
               <h1 className="font-weight-light">{noticias[0].title}</h1>
               <a className="btn btn-primary mt-3" href="#!">Ver Mas</a>
           </div>
         </div>
         }
+        <hr></hr>
+
        
     </>
   )
