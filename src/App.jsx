@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import truncarTexto from './utils/truncarTexto';
 
 function App() {
   const [noticias, setNoticias] = useState([]);
@@ -26,32 +27,48 @@ function App() {
     
   },[])
 
+  useEffect(() => {
+    console.log(noticias);
+  }, [noticias])
+
   return (
     <>
-      <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
-          <div className="container px-5">
-              <a className="navbar-brand" href="#!">Start Bootstrap</a>
-              <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span className="navbar-toggler-icon"></span></button>
-              <div className="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul className="navbar-nav ms-auto mb-2 mb-lg-0">
-                  <li className="nav-item"><a className="nav-link active" aria-current="page" href="#!">Home</a></li>
-                  <li className="nav-item"><a className="nav-link" href="#!">About</a></li>
-                  <li className="nav-item"><a className="nav-link" href="#!">Contact</a></li>
-                  <li className="nav-item"><a className="nav-link" href="#!">Services</a></li>
-                </ul>
-              </div>
+      <div className='container navbar-dark bg-dark p-1'>
+        <header className='d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3 mb-4 border-bottom'>
+          <div className='col-md-3 mb-2 mb-md-0'>
+            <a className="navbar-brand" href="#!">News Paper</a>
           </div>
-        </nav>
+          <ul className='nav col-12 col-md-auto mb-2 justify-content-center mb-md-0'>
+            <li>
+              <a href="#!" className='nav-link px-2 link-secondary'>Home</a>
+            </li>
+            <li>
+              <a href="#!" className='nav-link px-2'>Features</a>
+            </li>
+            <li>
+              <a href="#!" className='nav-link px-2'>Pricing</a>
+            </li>
+            <li>
+              <a href="#!" className='nav-link px-2'>About</a>
+            </li>
+          </ul>
+          <div className='col-md-3 text-end'>
+            <button type='button' className='btn btn-outline-primary me-2'>Login</button>
+            <button type='button' className='btn btn-primary'>Sign-up</button>
+          </div>
+        </header>
+      </div> 
         {
           cargando ? 
           <div className="spinner-grow" role="status">
           </div>
           :  
           <div className="row gx-4 gx-lg-5 align-items-center my-5">
-          <div className="col-lg-7"><img className="img-fluid rounded mb-4 mb-lg-0" style={{'max-width': '500px'}} src={noticias[0].image_url} alt="imageNoticia" /></div>
+          <div className="col-lg-7"><img className="img-fluid rounded mb-4 mb-lg-0" style={{'maxWidth': '500px'}} src={noticias[0].image_url} alt="imageNoticia" /></div>
           <div className="col-lg-5">
               <h1 className="font-weight-light">{noticias[0].title}</h1>
-              <a className="btn btn-primary mt-3" href="#!">Ver Mas</a>
+              <p>{truncarTexto(noticias[0].description)}</p>
+              <a className="btn btn-primary mt-3" href={noticias[0].link} target='blank'>Ver Mas</a>
           </div>
         </div>
         }
