@@ -65,7 +65,7 @@ function App() {
           </div>
         </header>
       </div> 
-      <div className='mx-auto' style={{'width': '90%'}}>
+      <div className='mx-auto' style={{'width': '90%', 'textAlign': 'center'}}>
         {
           cargando ? 
           <div className="spinner-grow" style={{'marginTop': '1em'}} role="status">
