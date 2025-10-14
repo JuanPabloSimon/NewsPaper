@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import truncarTexto from './utils/truncarTexto';
+import ItemCarrusel from './components/itemCarrusel/ItemCarrusel';
+import Carrusel from './components/carrusel/Carrusel';
+
 
 function App() {
   const [noticias, setNoticias] = useState([]);
-  const [cargando, setCargando] = useState(true)
-
-  useEffect(() => {
+  const [cargando, setCargando] = useState(true);
+  const [noticiaPrinc, setNoticiaPrinc] = useState();
+  useEffect(() => { 
 
     const getNoticias = async () => {
       try {
@@ -14,6 +16,7 @@ function App() {
         const json = await response.json();
         const resultados = json.results;
         setNoticias(resultados);
+        setNoticiaPrinc(noticias[0])
       } catch (error) {
         console.log("Error fetching las noticias");
       } finally {
@@ -23,8 +26,12 @@ function App() {
       }
     }
 
-    getNoticias()
+    // setInterval(() => {
+    //   getNoticias()
+    // }, 3000)
     
+    getNoticias();
+
   },[])
 
   useEffect(() => {
@@ -34,9 +41,9 @@ function App() {
   return (
     <>
       <div className='container navbar-dark bg-dark p-1'>
-        <header className='d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3 mb-4 border-bottom'>
+        <header className='d-flex flex-wrap align-items-center justify-content-center justify-content-md-between p-3 mb-4 border-bottom'>
           <div className='col-md-3 mb-2 mb-md-0'>
-            <a className="navbar-brand" href="#!">News Paper</a>
+            <a className="navbar-brand" href="#!" style={{'fontSize':'2em', 'fontWeight': 'bolder'}}>News Paper</a>
           </div>
           <ul className='nav col-12 col-md-auto mb-2 justify-content-center mb-md-0'>
             <li>
@@ -58,22 +65,27 @@ function App() {
           </div>
         </header>
       </div> 
+      <div className='mx-auto' style={{'width': '90%'}}>
         {
           cargando ? 
-          <div className="spinner-grow" role="status">
+          <div className="spinner-grow" style={{'marginTop': '1em'}} role="status">
           </div>
           :  
-          <div className="row gx-4 gx-lg-5 align-items-center my-5">
-          <div className="col-lg-7"><img className="img-fluid rounded mb-4 mb-lg-0" style={{'maxWidth': '500px'}} src={noticias[0].image_url} alt="imageNoticia" /></div>
-          <div className="col-lg-5">
-              <h1 className="font-weight-light">{noticias[0].title}</h1>
-              <p>{truncarTexto(noticias[0].description)}</p>
-              <a className="btn btn-primary mt-3" href={noticias[0].link} target='blank'>Ver Mas</a>
-          </div>
-        </div>
+          <>
+          <ItemCarrusel frontal={noticias[0]}/>
+            <hr />
+          </>
         }
-        <hr></hr>
-
+      </div>
+      <div className='mx-auto' style={{'width': '90%'}}>
+        {
+          cargando ? 
+          <div className="spinner-grow" style={{'marginTop': '1em'}} role="status">
+          </div>
+          :  
+          <Carrusel noticias={noticias}/>
+        }
+      </div>
        
     </>
   )
