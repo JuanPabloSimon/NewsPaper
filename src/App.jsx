@@ -3,11 +3,10 @@ import './App.css'
 import ItemCarrusel from './components/itemCarrusel/ItemCarrusel';
 import Carrusel from './components/carrusel/Carrusel';
 
-
 function App() {
   const [noticias, setNoticias] = useState([]);
   const [cargando, setCargando] = useState(true);
-  const [noticiaPrinc, setNoticiaPrinc] = useState();
+  
   useEffect(() => { 
 
     const getNoticias = async () => {
@@ -16,7 +15,6 @@ function App() {
         const json = await response.json();
         const resultados = json.results;
         setNoticias(resultados);
-        setNoticiaPrinc(noticias[0])
       } catch (error) {
         console.log("Error fetching las noticias");
       } finally {
@@ -26,10 +24,6 @@ function App() {
       }
     }
 
-    // setInterval(() => {
-    //   getNoticias()
-    // }, 3000)
-    
     getNoticias();
 
   },[])
@@ -65,19 +59,7 @@ function App() {
           </div>
         </header>
       </div> 
-      <div className='mx-auto' style={{'width': '90%', 'textAlign': 'center'}}>
-        {
-          cargando ? 
-          <div className="spinner-grow" style={{'marginTop': '1em'}} role="status">
-          </div>
-          :  
-          <>
-          <ItemCarrusel frontal={noticias[0]}/>
-            <hr />
-          </>
-        }
-      </div>
-      <div className='mx-auto' style={{'width': '90%'}}>
+      <div className='mx-auto' style={{'width': '90%' , 'textAlign': 'center'}}>
         {
           cargando ? 
           <div className="spinner-grow" style={{'marginTop': '1em'}} role="status">

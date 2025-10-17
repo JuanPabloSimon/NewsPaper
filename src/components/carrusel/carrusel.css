@@ -1,0 +1,18 @@
+
+
+#carrusel {
+    display: flex;
+    height: 48vh;
+    width: 100%;
+}
+
+.botonCarrusel {
+    height:100%;
+    border: none;
+    width: 50px !important; 
+    transition: all ease 0.4s;
+}
+
+.botonCarrusel:hover {
+    background-color: rgb(172, 172, 172);
+}
