@@ -19,7 +19,21 @@ function Carrusel({noticias}) {
         if (noticiasLimitadas && noticiasLimitadas.length > index) {
             setFrontal(noticiasLimitadas [index]);
         }
+
+
+        // Funcion de actualizacion automatica de carrito comentada hasta implementar stop al presionar un boton
+        // setInterval(() => {
+        //     if (index === MAX_INDEX) {
+        //         setIndex(0);
+        //     } else {
+        //         setIndex(index + 1);
+        //     }
+        // }, 7000)
     }, [index, noticias]);
+
+    useEffect(() => {
+        document.getElementById(index).checked = true; 
+    }, [index])
 
     const handleSiguiete = () => {
         if (index === MAX_INDEX) {

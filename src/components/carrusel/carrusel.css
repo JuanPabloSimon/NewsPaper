@@ -1,9 +1,10 @@
 
 
 #carrusel {
-    display: flex;
-    height: 48vh;
+    display: flex !important;
+    height: 300px;
     width: 100%;
+    justify-content: space-between;
 }
 
 .botonCarrusel {
@@ -11,6 +12,7 @@
     border: none;
     width: 50px !important; 
     transition: all ease 0.4s;
+    background-color: #e3f2fd;
 }
 
 .botonCarrusel:hover {
