@@ -1,0 +1,20 @@
+
+
+#carrusel {
+    display: flex !important;
+    height: 300px;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.botonCarrusel {
+    height:100%;
+    border: none;
+    width: 50px !important; 
+    transition: all ease 0.4s;
+    background-color: #e3f2fd;
+}
+
+.botonCarrusel:hover {
+    background-color: rgb(172, 172, 172);
+}
