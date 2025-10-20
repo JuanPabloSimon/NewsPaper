@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import Carrusel from './components/carrusel/Carrusel';
-import noticiasFalsas from './assets/mockup.json';
 
 function App() {
   const [noticias, setNoticias] = useState([]);
@@ -66,7 +65,7 @@ function App() {
           <div className="spinner-grow" style={{'marginTop': '1em'}} role="status">
           </div>
           :  
-          <Carrusel noticias={noticiasFalsas.results}/>
+          <Carrusel noticias={noticias}/>
         }
       </div>
        
