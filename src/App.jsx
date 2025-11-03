@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import Carrusel from "./components/carrusel/Carrusel";
 import Header from "./components/header/Header";
+import DashBoard from "./components/dashboard/DashBoard";
 
 function App() {
   const [noticias, setNoticias] = useState([]);
@@ -33,7 +34,7 @@ function App() {
   }, [noticias]);
 
   return (
-    <>
+    <div id="main">
       <Header />
       <div className="mx-auto" style={{ textAlign: "center" }}>
         {cargando ? (
@@ -46,7 +47,8 @@ function App() {
           <Carrusel noticias={noticias} />
         )}
       </div>
-    </>
+      <DashBoard noticias={noticias} />
+    </div>
   );
 }
 

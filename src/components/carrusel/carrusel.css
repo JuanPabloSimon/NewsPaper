@@ -8,6 +8,7 @@
     width: 100%;
     align-items: center;
     justify-content: space-between;
+    background-color: white;
 }
 
 .carrusel-slide-content {
@@ -26,7 +27,7 @@
     border: none;
     width: 50px !important; 
     transition: all ease 0.4s;
-    background-color: #e3f2fd;
+    background-color: #313131;
     z-index: 10;
     pointer-events: auto;
     position: relative;
